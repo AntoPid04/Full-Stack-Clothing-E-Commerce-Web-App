@@ -116,7 +116,7 @@ npm install
 # create a .env file with a secret for signing tokens
 echo "JWT_SECRET=change-me-to-a-long-random-string" > .env
 
-npm run dev          # nodemon, or: node server.js
+node server.js
 ```
 
 The API listens on `http://localhost:3000`. On first launch it creates `db/database.sqlite` and seeds demo data (run the command from inside `backendTicTac`, since the DB path is relative).
@@ -126,7 +126,7 @@ The API listens on `http://localhost:3000`. On first launch it creates `db/datab
 ```bash
 cd frontendTicTac
 npm install
-npm start            # or: ionic serve
+ionic serve           
 ```
 
 Open the URL printed in the terminal (typically `http://localhost:4200`). The frontend expects the API at `http://localhost:3000`.
