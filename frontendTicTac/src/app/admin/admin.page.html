@@ -1,0 +1,235 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Area Admin</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-segment [(ngModel)]="activeSegment" class="ion-margin-bottom">
+    <ion-segment-button value="ordini">
+      <ion-label>Ordini</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="prodotti">
+      <ion-label>Prodotti</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="categorie">
+      <ion-label>Categorie</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  @if (activeSegment === 'ordini') {
+
+    @for (o of orders; track o.order_id) {
+      <ion-card class="order-card">
+        <ion-card-header>
+          <div class="order-header-row">
+            <div>
+              <ion-card-title>Ordine #{{ o.order_id }}</ion-card-title>
+              <small class="order-meta">
+                {{ o.nome }} {{ o.cognome }} — {{ o.email }}
+              </small><br>
+              <small class="order-date">{{ o.data | date:'dd/MM/yyyy HH:mm' }}</small>
+            </div>
+            <ion-badge [color]="getStatusColor(o.status)">{{ getStatusLabel(o.status) }}</ion-badge>
+          </div>
+
+          @if (o.via) {
+            <p class="delivery-addr">📦 {{ o.via }}, {{ o.cap }} {{ o.citta }}</p>
+          }
+        </ion-card-header>
+
+        <ion-card-content>
+          @if (o.items && o.items.length > 0) {
+            @for (item of o.items; track item.item_id) {
+              <div class="order-item-row">
+                <span class="item-nome">
+                  {{ item.prodotto }}
+                  @if (item.colore || item.taglia) {
+                    <small class="item-variant">({{ item.colore }} / {{ item.taglia }}) </small>
+                  }
+                </span>
+                <span class="item-qty">× {{ item.quantita }}</span>
+                <span class="item-price"> = {{ item.prezzo_unitario * item.quantita | currency:'EUR' }}</span>
+              </div>
+            }
+          }
+
+          <div class="order-totale">
+            <strong>Totale: {{ calcolaTotale(o) | currency:'EUR' }}</strong>
+          </div>
+
+          <div class="status-row ion-margin-top">
+            <ion-item lines="none" class="status-select">
+              <ion-label>Stato:</ion-label>
+              <ion-select
+                [value]="o.status"
+                (ionChange)="updateOrderStatus(o.order_id, $any($event).detail.value)"
+                interface="popover">
+                @for (s of statusOptions; track s) {
+                  <ion-select-option [value]="s">{{ getStatusLabel(s) }}</ion-select-option>
+                }
+              </ion-select>
+            </ion-item>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    @if (orders.length === 0) {
+      <div class="empty-state">
+        <p>Nessun ordine ancora.</p>
+      </div>
+    }
+  }
+
+  @if (activeSegment === 'prodotti') {
+    <div class="tab-actions ion-margin-bottom">
+      <ion-button (click)="addProduct()">+ Nuovo prodotto</ion-button>
+    </div>
+
+    @for (p of products; track p.id) {
+      <ion-card class="product-card">
+        <ion-card-header>
+          <div class="product-header-row">
+            <div>
+              <ion-card-title>{{ p.nome }}</ion-card-title>
+              @if (p.categoria) {
+                <small class="categoria-tag">{{ p.categoria }}</small>
+              }
+            </div>
+            <strong class="prezzo">{{ p.prezzo | currency:'EUR' }}</strong>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+          @if (p.descrizione) {
+            <p class="descrizione">{{ p.descrizione }}</p>
+          }
+          @if (p.immagine) {
+            <p class="url-immagine">🖼 {{ p.immagine }}</p>
+          }
+
+          <div class="action-buttons ion-margin-top">
+            <ion-button color="warning" size="small" (click)="editProduct(p)">
+              Modifica
+            </ion-button>
+            <ion-button color="danger" size="small" (click)="deleteProduct(p)">
+              Elimina
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    @if (products.length === 0) {
+      <div class="empty-state">
+        <p>Nessun prodotto trovato.</p>
+      </div>
+    }
+  }
+
+  @if (activeSegment === 'categorie') {
+    <div class="tab-actions ion-margin-bottom">
+      <ion-button (click)="addCategory()">+ Nuova categoria</ion-button>
+    </div>
+
+    @for (c of categories; track c.id) {
+      <ion-card class="category-card">
+        <ion-card-content>
+          <div class="category-row" style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="category-nome" style="font-size: 1.1rem; font-weight: 500;">{{ c.nome }}</span>
+
+            <div class="action-buttons">
+              <ion-button color="warning" size="small" (click)="editCategory(c)">
+                Modifica
+              </ion-button>
+              <ion-button color="danger" size="small" (click)="deleteCategory(c)">
+                Elimina
+              </ion-button>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    @if (categories.length === 0) {
+      <div class="empty-state">
+        <p>Nessuna categoria trovata.</p>
+      </div>
+    }
+  }
+
+  <ion-modal [isOpen]="isProductModalOpen" (didDismiss)="closeProductModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ isEditMode ? 'Modifica Prodotto' : 'Nuovo Prodotto' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeProductModal()">Chiudi</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <ion-item class="ion-margin-bottom">
+          <ion-label position="stacked">Nome</ion-label>
+          <ion-input type="text" [(ngModel)]="productForm.nome" placeholder="Nome prodotto"></ion-input>
+        </ion-item>
+
+        <ion-item class="ion-margin-bottom">
+          <ion-label position="stacked">Descrizione</ion-label>
+          <ion-textarea [(ngModel)]="productForm.descrizione" placeholder="Descrizione"></ion-textarea>
+        </ion-item>
+
+        <ion-item class="ion-margin-bottom">
+          <ion-label position="stacked">Prezzo (€)</ion-label>
+          <ion-input type="number" [(ngModel)]="productForm.prezzo" placeholder="0.00"></ion-input>
+        </ion-item>
+
+        <ion-item class="ion-margin-bottom">
+          <ion-label position="stacked">URL Immagine</ion-label>
+          <ion-input type="text" [(ngModel)]="productForm.immagine" placeholder="URL immagine"></ion-input>
+        </ion-item>
+
+        <ion-item class="ion-margin-bottom">
+          <ion-label position="stacked">Categoria</ion-label>
+          <ion-select [(ngModel)]="productForm.category_id" placeholder="Seleziona una categoria" okText="Conferma" cancelText="Annulla">
+            @for (c of categories; track c.id) {
+              <ion-select-option [value]="c.id">{{ c.nome }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        <hr class="ion-margin-vertical">
+        <h3>Varianti Prodotto (Taglie, Colori e Quantità)</h3>
+
+        @for (v of productForm.varianti; track $index) {
+          <div class="variant-form-row" style="display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; padding: 4px 0;">
+    
+            <input type="color" [(ngModel)]="v.colore_hex" title="Scegli il colore esatto" style="width: 40px; height: 40px; border: 1px solid #ccc; border-radius: 4px; padding: 0; cursor: pointer; flex-shrink: 0;">
+    
+            <ion-input type="text" [(ngModel)]="v.colore" placeholder="Nome colore (es. Rosso)" style="border: 1px solid #ccc; border-radius: 4px; flex: 2 1 120px; --padding-start: 8px;"></ion-input>
+    
+            <ion-input type="text" [(ngModel)]="v.taglia" placeholder="Taglia (es. M)" style="border: 1px solid #ccc; border-radius: 4px; flex: 1 1 70px; --padding-start: 8px;"></ion-input>
+    
+            <ion-input type="number" [(ngModel)]="v.quantita" placeholder="Quantità" min="0" style="border: 1px solid #ccc; border-radius: 4px; flex: 1 1 80px; --padding-start: 8px;"></ion-input>
+
+            <ion-button color="danger" fill="clear" (click)="removeVariantRow($index)" style="flex-shrink: 0; margin: 0;">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        }
+
+        <ion-button fill="outline" size="small" (click)="addVariantRow()">
+          + Aggiungi Combinazione Taglia/Colore
+        </ion-button>
+
+        <ion-button expand="block" class="ion-margin-top" (click)="saveProduct()">
+          {{ isEditMode ? 'Salva Modifiche' : 'Aggiungi Prodotto' }}
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

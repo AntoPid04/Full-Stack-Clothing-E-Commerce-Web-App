@@ -1,0 +1,75 @@
+<ion-app>
+  <ion-split-pane contentId="main-content">
+    <ion-menu contentId="main-content" type="overlay">
+      <ion-content>
+        <ion-list id="menu-list">
+          <ion-list-header>Tic Tac<span class="sottotitolo">- l'ora della moda</span></ion-list-header>
+
+          @for (p of appPages; track p; let i = $index) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
+                <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+                <ion-label>{{ p.title }}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+
+          @if (auth.isLoggedIn() && !auth.isAdmin()) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item routerLink="/carrello" lines="none" detail="false" routerLinkActive="selected">
+                <ion-icon name="cart-outline" slot="start"></ion-icon>
+                <ion-label>Carrello</ion-label>
+                @if ((cart.cartCount$ | async)! > 0) {
+                  <ion-badge slot="end" color="danger">{{ cart.cartCount$ | async }}</ion-badge>
+                }
+              </ion-item>
+            </ion-menu-toggle>
+          }
+
+          @if (!auth.isLoggedIn()) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item routerLink="/login" lines="none" detail="false" routerLinkActive="selected">
+                <ion-icon name="log-in-outline" slot="start"></ion-icon>
+                <ion-label>Login</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+
+          @if (auth.isLoggedIn() && !auth.isAdmin()) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item routerLink="/area-personale" lines="none" detail="false" routerLinkActive="selected">
+                <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+                <ion-label>Area Personale</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+
+          @if (auth.isAdmin()) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item routerLink="/admin" lines="none" detail="false" routerLinkActive="selected">
+                <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+                <ion-label>Area Admin</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+
+          @if (auth.isLoggedIn()) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item button (click)="logout()" lines="none" detail="false">
+                <ion-icon name="log-out-outline" slot="start"></ion-icon>
+                <ion-label>Logout</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <div class="logo-header-fisso">
+      <img src="assets/images/logo-tictac.png" alt="Tic Tac Logo">
+    </div>
+
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

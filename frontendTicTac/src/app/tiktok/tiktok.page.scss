@@ -1,0 +1,61 @@
+.social-header {
+    text-align: center;
+    margin: 30px 10px 40px 10px;
+  
+    .logo-placeholder {
+      img {
+        width: 200px;
+        height: 150px;
+        margin-bottom: 15px;
+      }
+    }
+  
+    h2 {
+      font-weight: 700;
+      color: #222222; 
+      margin-bottom: 10px;
+    }
+  
+    p {
+      color: #555555; 
+      font-size: 15px;
+      line-height: 1.5;
+    }
+  }
+  
+  .social-links-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 10px;
+  }
+ 
+  .btn-social {
+    margin-bottom: 16px;
+    --border-radius: 10px;
+    font-weight: 600;
+    height: 50px;
+    font-size: 16px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  
+    ion-icon {
+      font-size: 22px;
+    }
+  }
+  
+  .instagram {
+    --background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    --background-activated: #cc2366;
+    --color: #ffffff;
+  }
+  
+  .tiktok {
+    --background: #010101;
+    --background-activated: #25f4ee;
+    --color: #ffffff;
+  }
+  
+  .facebook {
+    --background: #1877f2;
+    --background-activated: #145dbf;
+    --color: #ffffff;
+  }

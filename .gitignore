@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+.angular/
+dist/
+www/
+.DS_Store

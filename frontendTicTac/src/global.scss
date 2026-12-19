@@ -1,0 +1,89 @@
+
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import 'leaflet/dist/leaflet.css';
+
+
+
+ion-menu ion-content {
+    --background: #721c1c !important; 
+  }
+  
+  
+  #menu-list, #labels-list, ion-menu ion-item {
+    --background: #721c1c !important;
+    background: #721c1c !important;
+  }
+  
+  
+  ion-menu ion-label {
+    color: #fdfbf7 !important;
+    font-weight: 500;
+  }
+  
+  
+  ion-menu ion-item ion-icon {
+    color: rgba(253, 251, 247, 0.7) !important;
+  }
+  
+
+  ion-menu ion-list-header {
+    color: #fdfbf7 !important; 
+    text-transform: uppercase; 
+    
+    font-family: 'Syncopate', 'Syne', sans-serif; 
+    font-stretch: expanded; 
+    letter-spacing: 1px; 
+    font-weight: 800 !important; 
+    font-size: 20px !important; 
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+  
+  
+    .sottotitolo {
+      font-family: 'Inter', 'Roboto', sans-serif; 
+      text-transform: lowercase; 
+      font-size: 13px !important;  
+      font-weight: 400 !important; 
+      letter-spacing: 0.5px;         
+      display: block;
+      margin-left: 8px;            
+      opacity: 0.85; 
+    }
+  }
+  
+  ion-menu ion-item.selected {
+    --background: rgba(253, 251, 247, 0.15) !important; 
+    --color: #fdfbf7 !important;
+    
+    ion-icon, ion-label {
+      color: #fdfbf7 !important;
+      font-weight: 700; 
+    }
+  }
+  
+   .logo-header-fisso {
+    position: fixed;       
+    top: 0 !important;     
+    right: 10px !important;
+    z-index: 99999 !important; 
+    pointer-events: none;  
+    line-height: 0;        
+  
+    img {
+      height: 50px;       
+      width: 65px;         
+      display: block;
+      mix-blend-mode: multiply; 
+      transform: translateY(4px); 
+    }
+  }

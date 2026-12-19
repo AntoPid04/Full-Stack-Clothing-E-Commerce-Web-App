@@ -1,0 +1,154 @@
+.order-card {
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.delivery-addr {
+  font-size: 0.85rem;
+  color: var(--ion-color-medium);
+  margin: 8px 0 0;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+
+  &:last-child { border-bottom: none; }
+
+  .item-thumb {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .item-nome { font-size: 0.9rem; font-weight: 500; }
+    .item-qty  { font-size: 0.8rem; color: var(--ion-color-medium); }
+  }
+
+  .item-price {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ion-color-primary);
+    white-space: nowrap;
+  }
+}
+
+.order-totale {
+  text-align: right;
+  margin-top: 8px;
+  font-size: 1rem;
+  color: var(--ion-color-primary);
+}
+
+.address-card {
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.address-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ion-color-medium);
+}
+
+.empty-state-txt {
+  text-align: center;
+  color: var(--ion-color-medium);
+  padding: 24px;
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  margin: 16px 0 8px;
+}
+
+.eye-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0;
+  height: 100%;
+
+  ion-icon {
+    color: #a09a8f;
+    font-size: 20px;
+  }
+}
+
+.password-requirements-container {
+  background: #fdfbf7;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 8px 4px 8px;
+  border: 1px solid #e0dbd1;
+
+  .requirements-title {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7a746a;
+  }
+}
+
+.requirements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.requirement-item {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #a09a8f; 
+  transition: color 0.25s ease;
+
+  ion-icon {
+    font-size: 15px;
+    margin-right: 6px;
+    color: #c4bebe; 
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  &.valid {
+    color: #2dd36f !important;
+    font-weight: 500;
+
+    ion-icon {
+      color: #2dd36f !important;
+      transform: scale(1.1);
+    }
+  }
+
+  &.invalid-max {
+    color: #eb445a !important;
+    font-weight: 500;
+    
+    ion-icon {
+      color: #eb445a !important;
+    }
+  }
+}

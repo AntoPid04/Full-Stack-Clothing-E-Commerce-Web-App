@@ -1,0 +1,130 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/carrello"></ion-back-button>
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Checkout</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2 class="section-title">Indirizzo di consegna</h2>
+
+   @if (addresses.length > 0) {
+    @for (a of addresses; track a.id) {
+
+      @if (editingAddressId !== a.id) {
+        <ion-item lines="full" class="address-item">
+          <ion-radio-group [(ngModel)]="selectedAddressId" style="width:100%">
+            <ion-item lines="none" style="--padding-start:0">
+              <ion-radio [value]="a.id" slot="start"></ion-radio>
+              <ion-label>
+                <strong>{{ a.via }}</strong><br>
+                <span>{{ a.cap }} {{ a.citta }}{{ a.provincia ? ', ' + a.provincia : '' }} — {{ a.paese }}</span>
+              </ion-label>
+              <ion-button slot="end" fill="clear" color="primary" size="small"(click)="startEditAddress(a); $event.stopPropagation()">
+                Modifica
+              </ion-button>
+            </ion-item>
+          </ion-radio-group>
+        </ion-item>
+      }
+
+      @if (editingAddressId === a.id) {
+        <ion-card class="address-form-card">
+          <ion-card-header>
+            <ion-card-title>Modifica indirizzo</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="Via e numero civico" labelPlacement="floating"
+                         [(ngModel)]="editVia"></ion-input>
+            </ion-item>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="Città" labelPlacement="floating"
+                         [(ngModel)]="editCitta"></ion-input>
+            </ion-item>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="CAP" labelPlacement="floating"
+                         [(ngModel)]="editCap"></ion-input>
+            </ion-item>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="Provincia (opzionale)" labelPlacement="floating"
+                         [(ngModel)]="editProvincia"></ion-input>
+            </ion-item>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="Paese" labelPlacement="floating"
+                         [(ngModel)]="editPaese"></ion-input>
+            </ion-item>
+            <div style="display:flex;gap:8px">
+              <ion-button expand="block" style="flex:1" (click)="saveEditAddress()">Salva</ion-button>
+              <ion-button expand="block" fill="outline" style="flex:1" (click)="cancelEditAddress()">Annulla</ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+
+    }
+
+    <ion-button fill="outline" class="ion-margin-top" (click)="showNewAddressForm = !showNewAddressForm">
+      {{ showNewAddressForm ? 'Annulla' : '+ Aggiungi nuovo indirizzo' }}
+    </ion-button>
+  }
+
+  @if (showNewAddressForm) {
+    <ion-card class="address-form-card">
+      <ion-card-header>
+        <ion-card-title>Nuovo indirizzo</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input label="Via e numero civico" labelPlacement="floating"
+                     placeholder="Es. Via Roma 10"
+                     [(ngModel)]="newVia">
+          </ion-input>
+        </ion-item>
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input label="Città" labelPlacement="floating"
+                     placeholder="Es. Milano"
+                     [(ngModel)]="newCitta">
+          </ion-input>
+        </ion-item>
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input label="CAP" labelPlacement="floating"
+                     placeholder="Es. 20100"
+                     [(ngModel)]="newCap">
+          </ion-input>
+        </ion-item>
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input label="Provincia (opzionale)" labelPlacement="floating"
+                     placeholder="Es. MI"
+                     [(ngModel)]="newProvincia">
+          </ion-input>
+        </ion-item>
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input label="Paese" labelPlacement="floating"
+                     [(ngModel)]="newPaese">
+          </ion-input>
+        </ion-item>
+
+        <ion-button expand="block" (click)="saveNewAddress()">Salva indirizzo</ion-button>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  @if (errorMessage) {
+    <ion-text color="danger"><p class="error-msg">{{ errorMessage }}</p></ion-text>
+  }
+
+  <div class="confirm-section">
+    <ion-button
+      expand="block"
+      [disabled]="!selectedAddressId || loading"
+      (click)="confirmOrder()">
+      {{ loading ? 'Elaborazione...' : 'Conferma ordine' }}
+    </ion-button>
+  </div>
+
+</ion-content>

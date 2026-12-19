@@ -1,0 +1,226 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Area Personale</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-segment [(ngModel)]="activeSegment" class="ion-margin-bottom">
+    <ion-segment-button value="ordini">I miei ordini</ion-segment-button>
+    <ion-segment-button value="indirizzi">Indirizzi</ion-segment-button>
+    <ion-segment-button value="profilo">Profilo</ion-segment-button>
+  </ion-segment>
+
+  @if (activeSegment === 'ordini') {
+    @for (o of orders; track o.order_id) {
+      <ion-card class="order-card">
+        <ion-card-header>
+          <div class="order-header">
+            <div>
+              <ion-card-title>Ordine #{{ o.order_id }}</ion-card-title>
+              <small>{{ o.data | date:'dd/MM/yyyy HH:mm' }}</small>
+            </div>
+            <ion-badge [color]="getStatusColor(o.status)">{{ getStatusLabel(o.status) }}</ion-badge>
+          </div>
+          @if (o.via) {
+            <p class="delivery-addr">📦 {{ o.via }}, {{ o.cap }} {{ o.citta }}</p>
+          }
+        </ion-card-header>
+        <ion-card-content>
+          @for (item of o.items; track item.item_id) {
+            <div class="order-item-row">
+              @if (item.immagine) {
+                <img [src]="item.immagine" [alt]="item.prodotto" class="item-thumb">
+              }
+              <div class="item-details">
+                <span class="item-nome">
+                  {{ item.prodotto }}
+                  @if (item.colore || item.taglia) {
+                    <small class="item-variant" style="color: #666; font-size: 0.85rem; display: block; margin-top: 2px;">
+                      ({{ item.colore }}{{ item.colore && item.taglia ? ' / ' : '' }}{{ item.taglia }})
+                    </small>
+    }
+                </span>
+                <span class="item-qty">× {{ item.quantita }}</span>
+              </div>
+              <span class="item-price">{{ item.prezzo_unitario * item.quantita | currency:'EUR' }}</span>
+            </div>
+          }
+          <div class="order-totale">
+            <strong>Totale: {{ calcolaTotale(o) | currency:'EUR' }}</strong>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+    @empty {
+      <div class="empty-state">
+        <p>Nessun ordine ancora.</p>
+        <ion-button (click)="goToProdotti()">Inizia lo shopping</ion-button>
+      </div>
+    }
+  }
+
+  @if (activeSegment === 'indirizzi') {
+    <ion-button (click)="addAddress()" class="ion-margin-bottom">+ Aggiungi indirizzo</ion-button>
+
+    @for (a of addresses; track a.id) {
+
+      @if (editingAddressId !== a.id) {
+        <ion-card class="address-card">
+          <ion-card-content>
+            <div class="address-row">
+              <div>
+                <strong>{{ a.via }}</strong><br>
+                {{ a.cap }} {{ a.citta }}{{ a.provincia ? ', ' + a.provincia : '' }} — {{ a.paese }}
+              </div>
+              <div style="display:flex;gap:4px">
+                <ion-button fill="clear" color="primary" (click)="startEditAddress(a)">Modifica</ion-button>
+                <ion-button fill="clear" color="danger"  (click)="deleteAddress(a)">Elimina</ion-button>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+
+      @if (editingAddressId === a.id) {
+        <ion-card class="address-card">
+          <ion-card-header>
+            <ion-card-title>Modifica indirizzo</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="Via e numero civico" labelPlacement="floating"
+                         [(ngModel)]="editVia"></ion-input>
+            </ion-item>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="Città" labelPlacement="floating"
+                         [(ngModel)]="editCitta"></ion-input>
+            </ion-item>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="CAP" labelPlacement="floating"
+                         [(ngModel)]="editCap"></ion-input>
+            </ion-item>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="Provincia (opzionale)" labelPlacement="floating"
+                         [(ngModel)]="editProvincia"></ion-input>
+            </ion-item>
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input label="Paese" labelPlacement="floating"
+                         [(ngModel)]="editPaese"></ion-input>
+            </ion-item>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <ion-button expand="block" style="flex:1" (click)="saveEditAddress()">Salva</ion-button>
+              <ion-button expand="block" fill="outline" style="flex:1" (click)="cancelEditAddress()">Annulla</ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+
+    }
+    @empty {
+      <p class="empty-state-txt">Nessun indirizzo salvato.</p>
+    }
+  }
+
+
+  @if (activeSegment === 'profilo') {
+    <ion-card>
+      <ion-card-header><ion-card-title>Modifica profilo</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input label="Nome" labelPlacement="floating" [(ngModel)]="nome"></ion-input>
+        </ion-item>
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input label="Cognome" labelPlacement="floating" [(ngModel)]="cognome"></ion-input>
+        </ion-item>
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input type="email" label="Email" labelPlacement="floating" [(ngModel)]="email"></ion-input>
+        </ion-item>
+
+        @if (email && !isEmailValid) {
+          <ion-text color="danger">
+            <p style="font-size: 0.85rem; margin: -8px 0 12px 4px;">Inserisci un indirizzo email valido (es. nome@dominio.it)</p>
+          </ion-text>
+        }
+
+        <p class="section-subtitle">Cambia password (opzionale)</p>
+
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input
+            [type]="showPasswordAttuale ? 'text' : 'password'"
+            label="Password attuale"
+            labelPlacement="floating"
+            [(ngModel)]="passwordAttuale">
+            <ion-button slot="end" fill="clear"
+              (click)="togglePasswordAttuale(); $event.stopPropagation()"
+              style="--padding-end:0;margin:0">
+              <ion-icon slot="icon-only"
+                [name]="showPasswordAttuale ? 'eye-off-outline' : 'eye-outline'">
+              </ion-icon>
+            </ion-button>
+          </ion-input>
+        </ion-item>
+
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-input
+            [type]="showNuovaPassword ? 'text' : 'password'"
+            label="Nuova password"
+            labelPlacement="floating"
+            [(ngModel)]="nuovaPassword">
+            <ion-button slot="end" fill="clear"
+              (click)="toggleNuovaPassword(); $event.stopPropagation()"
+              style="--padding-end:0;margin:0">
+              <ion-icon slot="icon-only"
+                [name]="showNuovaPassword ? 'eye-off-outline' : 'eye-outline'">
+              </ion-icon>
+            </ion-button>
+          </ion-input>
+        </ion-item>
+
+        @if (nuovaPassword) {
+          <div class="password-requirements-container ion-margin-bottom">
+            <p class="requirements-title">La password deve contenere:</p>
+            <div class="requirements-list">
+              <div class="requirement-item" [class.valid]="npHasMinLength">
+                <ion-icon [name]="npHasMinLength ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                <span>Almeno 6 caratteri</span>
+              </div>
+              <div class="requirement-item" [class.valid]="npHasMaxLength" [class.invalid-max]="!npHasMaxLength">
+                <ion-icon [name]="npHasMaxLength ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                <span>Massimo 30 caratteri</span>
+              </div>
+              <div class="requirement-item" [class.valid]="npHasUppercase">
+                <ion-icon [name]="npHasUppercase ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                <span>Almeno 1 lettera maiuscola</span>
+              </div>
+              <div class="requirement-item" [class.valid]="npHasLowercase">
+                <ion-icon [name]="npHasLowercase ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                <span>Almeno 1 lettera minuscola</span>
+              </div>
+              <div class="requirement-item" [class.valid]="npHasNumber">
+                <ion-icon [name]="npHasNumber ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                <span>Almeno 1 numero</span>
+              </div>
+              <div class="requirement-item" [class.valid]="npHasSymbol">
+                <ion-icon [name]="npHasSymbol ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                <span>Almeno 1 simbolo (es. @, #, $, !, %, ecc.)</span>
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (profileError) {
+          <ion-text color="danger"><p>{{ profileError }}</p></ion-text>
+        }
+        @if (profileSuccess) {
+          <ion-text color="success"><p>{{ profileSuccess }}</p></ion-text>
+        }
+
+        <ion-button expand="block" class="ion-margin-top" (click)="updateProfile()" [disabled]="!isEmailValid || !isNuovaPasswordValid">
+          Salva modifiche
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  }
+</ion-content>

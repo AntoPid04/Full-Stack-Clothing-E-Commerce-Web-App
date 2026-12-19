@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Carrello</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @if (cart.items.length === 0) {
+    <div class="empty-cart">
+      <ion-icon name="cart-outline" class="empty-icon"></ion-icon>
+      <h2>Il carrello è vuoto</h2>
+      <p>Aggiungi qualcosa dallo shop!</p>
+      <ion-button (click)="goToProdotti()">Vai ai prodotti</ion-button>
+    </div>
+  } @else {
+
+    <div class="cart-list">
+      @for (item of cart.items; track item.id) {
+        <ion-card class="cart-item-card">
+          @if (item.immagine) {
+            <div class="item-img-wrap">
+              <ion-img [src]="item.immagine" [alt]="item.nome"></ion-img>
+            </div>
+          }
+          <div class="item-info">
+            <h3 class="item-nome">{{ item.nome }}</h3>
+            @if (item.colore || item.taglia) {
+  <p class="item-variant-meta">
+    Variante: <strong>{{ item.colore }}</strong> / <strong>{{ item.taglia }}</strong>
+  </p>
+}
+
+            <p class="item-prezzo-unit">{{ item.prezzo | currency:'EUR' }} cad.</p>
+            <div class="qty-controls">
+              <ion-button fill="clear" (click)="decrement(item)">
+                <ion-icon name="remove-outline"></ion-icon>
+              </ion-button>
+              <span class="qty-value">{{ item.quantita }}</span>
+              <ion-button fill="clear" (click)="increment(item)">
+                <ion-icon name="add-outline"></ion-icon>
+              </ion-button>
+            </div>
+
+            <p class="item-subtotale">{{ item.subtotale | currency:'EUR' }}</p>
+          </div>
+
+          <ion-button fill="clear" color="danger" class="remove-btn" (click)="removeItem(item)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-card>
+      }
+    </div>
+
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Totale</span>
+        <strong class="totale">{{ cart.totale | currency:'EUR' }}</strong>
+      </div>
+      <ion-button expand="block" class="checkout-btn" (click)="goToCheckout()">
+        Procedi all'acquisto
+      </ion-button>
+    </div>
+
+  }
+
+</ion-content>

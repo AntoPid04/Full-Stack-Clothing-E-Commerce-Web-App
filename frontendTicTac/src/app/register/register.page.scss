@@ -1,0 +1,110 @@
+.register-container {
+  --background: #f4f5f8;
+
+  ion-grid {
+    width: 100%;
+    max-width: 600px;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.register-card {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 20px;
+}
+
+.register-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ion-color-dark);
+  margin-bottom: 8px;
+}
+
+.eye-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0;
+  height: 100%;
+
+  ion-icon {
+    color: #a09a8f;
+    font-size: 20px;
+  }
+}
+
+.password-requirements-container {
+  background: #fdfbf7;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 8px 4px 8px;
+  border: 1px solid #e0dbd1;
+
+  .requirements-title {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7a746a;
+  }
+}
+
+.requirements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.requirement-item {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #a09a8f; 
+  transition: color 0.25s ease;
+
+  ion-icon {
+    font-size: 15px;
+    margin-right: 6px;
+    color: #c4bebe; 
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  &.valid {
+    color: #2dd36f !important;
+    font-weight: 500;
+
+    ion-icon {
+      color: #2dd36f !important;
+      transform: scale(1.1);
+    }
+  }
+
+  &.invalid-max {
+    color: #eb445a !important;
+    font-weight: 500;
+    
+    ion-icon {
+      color: #eb445a !important;
+    }
+  }
+}
+
+.login-link {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ion-color-medium);
+
+  a {
+    color: var(--ion-color-primary);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover { 
+      text-decoration: underline; 
+    }
+  }
+}

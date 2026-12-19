@@ -1,0 +1,122 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Crea account</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding register-container">
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="12" size-md="6">
+        <ion-card class="register-card">
+          <ion-card-header>
+            <ion-card-title class="register-title">Benvenuto! Crea il tuo account</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input type="text" label="Nome" labelPlacement="floating"
+                         placeholder="Il tuo nome"
+                         [(ngModel)]="nome">
+              </ion-input>
+            </ion-item>
+
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input type="text" label="Cognome" labelPlacement="floating"
+                         placeholder="Il tuo cognome"
+                         [(ngModel)]="cognome">
+              </ion-input>
+            </ion-item>
+
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input type="email" label="Email" labelPlacement="floating"
+                         placeholder="La tua email"
+                         [(ngModel)]="email">
+              </ion-input>
+            </ion-item>
+
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input 
+                [type]="showPassword ? 'text' : 'password'" 
+                label="Password" 
+                labelPlacement="floating" 
+                placeholder="Scegli una password" 
+                [(ngModel)]="password">
+                <ion-button slot="end" fill="clear" (click)="togglePassword(); $event.stopPropagation()" style="--padding-end: 0; margin: 0;">
+                  <ion-icon slot="icon-only" [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                </ion-button>
+              </ion-input>
+            </ion-item>
+
+            <div class="password-requirements-container ion-margin-bottom">
+              <p class="requirements-title">La password deve contenere:</p>
+              <div class="requirements-list">
+                
+                <div class="requirement-item" [class.valid]="hasMinLength">
+                  <ion-icon [name]="hasMinLength ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                  <span>Almeno 6 caratteri</span>
+                </div>
+
+                <div class="requirement-item" [class.valid]="hasMaxLength && password.length > 0" [class.invalid-max]="!hasMaxLength">
+                  <ion-icon [name]="(hasMaxLength && password.length > 0) ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                  <span>Massimo 30 caratteri</span>
+                </div>
+
+                <div class="requirement-item" [class.valid]="hasUppercase">
+                  <ion-icon [name]="hasUppercase ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                  <span>Almeno 1 lettera maiuscola</span>
+                </div>
+
+                <div class="requirement-item" [class.valid]="hasLowercase">
+                  <ion-icon [name]="hasLowercase ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                  <span>Almeno 1 lettera minuscola</span>
+                </div>
+
+                <div class="requirement-item" [class.valid]="hasNumber">
+                  <ion-icon [name]="hasNumber ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                  <span>Almeno 1 numero</span>
+                </div>
+
+                <div class="requirement-item" [class.valid]="hasSymbol">
+                  <ion-icon [name]="hasSymbol ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                  <span>Almeno 1 simbolo (es. @, #, $, !, %, ecc.)</span>
+                </div>
+
+              </div>
+            </div>
+
+            <ion-item fill="outline" class="ion-margin-bottom">
+              <ion-input 
+                [type]="showConfirmPassword ? 'text' : 'password'" 
+                label="Conferma Password" 
+                labelPlacement="floating" 
+                placeholder="Ripeti la password" 
+                [(ngModel)]="confermaPassword">
+                <ion-button slot="end" fill="clear" (click)="toggleConfirmPassword(); $event.stopPropagation()" style="--padding-end: 0; margin: 0;">
+                  <ion-icon slot="icon-only" [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                </ion-button>
+              </ion-input>
+            </ion-item>
+
+            @if (errorMessage) {
+              <ion-text color="danger">
+                <p>{{ errorMessage }}</p>
+              </ion-text>
+            }
+
+            <ion-button expand="block" class="ion-margin-top" (click)="register()" [disabled]="!isPasswordValid">
+              Crea account
+            </ion-button>
+
+            <div class="login-link ion-margin-top">
+              Hai già un account? <a routerLink="/login">Accedi</a>
+            </div>
+
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

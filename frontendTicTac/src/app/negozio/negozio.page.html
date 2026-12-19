@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Sede fisica</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Sede fisica</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div style="margin-bottom: 15px;">
+    <h2>Vieni a trovarci nel nostro punto vendita!</h2>
+    <p>📍 Ci troviamo in Viale della Regione Siciliana Sud Est, 1899, 90126 Palermo PA</p>
+  </div>
+
+  <div class="mappa-blocco-wrapper">
+    <div id="mapId"></div>
+  </div>
+  
+  <div class="container-bottone-mappa">
+    <ion-button 
+      href="https://www.google.com/maps/dir/?api=1&destination=Tic+Tac+L+ora+della+moda+Viale+Regione+Siciliana+1899+Palermo" 
+      target="_blank" 
+      expand="block" 
+      color="primary"
+      class="bottone-indicazioni">
+      <ion-icon slot="start" name="navigate-outline"></ion-icon>
+      Ottieni indicazioni
+    </ion-button>
+  </div>
+  
+  <div style="margin-top: 20px;">
+    <h3>🕒 Orari di apertura:</h3>
+    <p>Lunedì: 16:00 - 20:00</p>
+    <p>Martedì: 9:00 - 13:00 / 16:00 - 20:00</p>
+    <p>Mercoledì: 9:00 - 13:00 / 16:00 - 20:00</p>
+    <p>Giovedì: 9:00 - 13:00 / 16:00 - 20:00</p>
+    <p>Venerdì: 9:00 - 13:00 / 16:00 - 20:00</p>
+    <p>Sabato: 9:00 - 13:00 / 16:00 - 20:00</p>
+    <p>Domenica: chiuso</p>
+  </div>
+</ion-content>

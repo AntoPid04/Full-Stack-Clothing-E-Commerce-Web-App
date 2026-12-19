@@ -1,0 +1,261 @@
+.hero-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  
+  &.clickable {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.product-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--ion-color-primary);
+}
+
+.categoria-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ion-color-medium);
+  background: rgba(0,0,0,0.06);
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+
+.prezzo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  white-space: nowrap;
+}
+
+.descrizione {
+  color: var(--ion-color-medium);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.cta-btn {
+  margin-bottom: 24px;
+}
+
+.reviews-section {
+  margin-top: 32px;
+
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.media-voto {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.stars-row {
+  display: flex;
+  gap: 2px;
+
+  ion-icon {
+    color: #f4a742;
+    font-size: 1.2rem;
+  }
+}
+
+.totale-recensioni {
+  color: var(--ion-color-medium);
+  font-size: 0.9rem;
+}
+
+.no-reviews {
+  color: var(--ion-color-medium);
+  font-style: italic;
+}
+
+.review-card {
+  margin: 8px 0;
+  border-radius: 10px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.star-small {
+  font-size: 0.9rem !important;
+}
+
+.review-form {
+  margin-top: 24px;
+  padding: 16px;
+  background: rgba(0,0,0,0.03);
+  border-radius: 12px;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+}
+
+.voto-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.star-selectable {
+  font-size: 2rem;
+  color: #f4a742;
+  cursor: pointer;
+  transition: transform 0.1s;
+
+  &:hover {
+    transform: scale(1.2);
+  }
+}
+
+.voto-label {
+  font-weight: 600;
+  color: var(--ion-color-primary);
+  margin-left: 8px;
+}
+
+.error-msg {
+  color: var(--ion-color-danger);
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+.modal-bordeaux-header {
+  --background: var(--ion-color-primary); 
+  --color: #fdfbf7;     
+}
+
+.fullscreen-content {
+  --background: var(--ion-color-primary);
+  
+  .image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-out; 
+    
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      box-shadow: 0 4px 20px rgba(255, 253, 208, 0.15);
+    }
+  }
+}
+
+.variants-section {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 16px 0 8px 0;
+    color: var(--ion-color-dark);
+
+    .selected-value {
+      color: var(--ion-color-primary);
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+  }
+}
+
+.color-picker, .size-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.color-badge, .size-badge {
+  background: var(--ion-color-light);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ion-color-dark);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &.active {
+    background: var(--ion-color-primary);
+    color: #ffffff;
+    border-color: var(--ion-color-primary);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  }
+}
+
+
+.color-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  .color-dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.25); 
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    flex-shrink: 0;
+  }
+
+  .color-name {
+    text-transform: capitalize;
+  }
+
+  &.active .color-dot {
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.size-badge.out-of-stock {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  background: #ebebeb;
+  color: var(--ion-color-medium);
+
+  &:hover {
+    background: #ebebeb; 
+  }
+}

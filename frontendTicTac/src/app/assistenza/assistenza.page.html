@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Assistenza</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Assistenza</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="ion-padding">
+    <ion-card class="welcome-card">
+      <ion-card-content>
+        <h2>💬 Serve aiuto? Parla con noi!</h2>
+        <p>
+          Siamo a tua completa disposizione per qualsiasi dubbio su acquisti, sconti, variazioni sugli orari durante le festività, disponibilità dei capi, resi, problemi con i capi e quant'altro.
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <p class="instruction-text">Dal lunedì al sabato puoi mandare una mail o un messaggio al nostro team, utilizzando i contatti qui sotto:</p>
+
+    <ion-list lines="none" class="contact-list">
+      <ion-item>
+        <ion-icon slot="start" name="mail-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Email</h3>
+          <p>tic-tacloradellamoda&#64;libero.it</p>
+        </ion-label>
+        <ion-button slot="end" fill="clear" (click)="apriEmail()">
+          Invia
+        </ion-button>
+      </ion-item>
+
+      <ion-item>
+        <ion-icon slot="start" name="logo-whatsapp" style="color: #25D366; font-size: 24px;"></ion-icon>
+        <ion-label>
+          <h3>WhatsApp</h3>
+          <p>371 164 8053</p>
+        </ion-label>
+        <ion-button slot="end" fill="clear" (click)="apriWhatsApp()">
+          Invia
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <ion-card class="info-card">
+      <ion-card-content>
+        <ion-icon name="location-outline" color="warning"></ion-icon>
+        <p>Se non dovessi risolvere il problema, non esitare a venirci a trovare in sede!</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
